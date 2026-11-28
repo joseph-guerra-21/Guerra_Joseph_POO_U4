@@ -14,8 +14,6 @@ El sistema permite trabajar con películas, series de televisión, documentales,
 
 - Implementar lectura y escritura de archivos CSV.
 - Mejorar la organización y legibilidad del código.
-- Aplicar principios de programación limpia y SOLID.
-- Organizar el sistema mediante el patrón MVC.
 - Verificar el funcionamiento mediante pruebas unitarias con JUnit 5.
 
 ## 3. Funcionalidades desarrolladas
@@ -51,7 +49,7 @@ En la ejecución realizada en Eclipse se obtuvieron:
 ## 4. Estructura del proyecto
 
 ```text
-Guerra_Joseph_POO-U2/
+Guerra_Joseph_POO_U2/
 │
 ├── src/
 │   ├── persistencia/
@@ -98,7 +96,7 @@ Guerra_Joseph_POO-U2/
 ### Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/joseph-guerra-21/Guerra_Joseph_POO_U4.git
 ```
 
 ### Importar en Eclipse
