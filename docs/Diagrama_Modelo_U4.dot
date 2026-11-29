@@ -1,0 +1,62 @@
+digraph ModeloU4 {
+    graph [
+        rankdir=TB,
+        splines=polyline,
+        nodesep=0.45,
+        ranksep=0.75,
+        pad=0.3,
+        bgcolor="white",
+        fontname="Arial",
+        fontsize=18,
+        label="DIAGRAMA DE CLASES — MODELO DE CONTENIDOS AUDIOVISUALES",
+        labelloc="t"
+    ];
+    node [
+        shape=record,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#334155",
+        penwidth=1.2,
+        fontname="Arial",
+        fontsize=11,
+        margin="0.13,0.09"
+    ];
+    edge [
+        color="#475569",
+        penwidth=1.2,
+        fontname="Arial",
+        fontsize=10,
+        arrowsize=0.85
+    ];
+
+    ContenidoAudiovisual [
+        fillcolor="#DBEAFE",
+        label="{«abstract» ContenidoAudiovisual|titulo: String\lduracionEnMinutos: int\lgenero: String\lid: int\l|getTitulo()\lgetDuracionEnMinutos()\lgetGenero()\lgetId()\lmostrarDetalles() «abstract»\l}"
+    ];
+
+    { rank=same;
+      Pelicula [label="{Pelicula|estudio: String\lactores: Lista de Actor\l|agregarActor()\lquitarActor()\lgetActores()\lmostrarDetalles()\l}"];
+      SerieDeTV [label="{SerieDeTV|temporadas: Lista de Temporada\l|agregarTemporada()\lquitarTemporada()\lgetListaTemporadas()\lmostrarDetalles()\l}"];
+      Documental [label="{Documental|tema: String\linvestigador: Investigador\l|asignarInvestigador()\ldesvincularInvestigador()\lmostrarDetalles()\l}"];
+      PodcastEducativo [label="{PodcastEducativo|presentador: String\lplataforma: String\lasesor: Investigador\l|asignarAsesor()\ldesvincularAsesor()\lmostrarDetalles()\l}"];
+      ClaseVirtual [label="{ClaseVirtual|materia: String\lnivel: String\linstructor: Investigador\l|asignarInstructor()\ldesvincularInstructor()\lmostrarDetalles()\l}"];
+    }
+
+    { rank=same;
+      Actor [fillcolor="#FEF3C7", label="{Actor|nombre: String\lespecialidad: String\l|getNombre()\lgetEspecialidad()\l}"];
+      Temporada [fillcolor="#FEF3C7", label="{Temporada|numero: int «final»\lcantidadEpisodios: int\lnombre: String\l|getNumero()\lgetCantidadEpisodios()\lgetNombre()\l}"];
+      Investigador [fillcolor="#FEF3C7", label="{Investigador|nombre: String\lespecialidad: String\linstitucion: String\l|getNombre()\lgetEspecialidad()\lgetInstitucion()\l}"];
+    }
+
+    Pelicula -> ContenidoAudiovisual [arrowhead=empty, label="herencia"];
+    SerieDeTV -> ContenidoAudiovisual [arrowhead=empty, label="herencia"];
+    Documental -> ContenidoAudiovisual [arrowhead=empty, label="herencia"];
+    PodcastEducativo -> ContenidoAudiovisual [arrowhead=empty, label="herencia"];
+    ClaseVirtual -> ContenidoAudiovisual [arrowhead=empty, label="herencia"];
+
+    Pelicula -> Actor [dir=both, arrowtail=odiamond, arrowhead=none, label="agregación 0..*"];
+    SerieDeTV -> Temporada [dir=both, arrowtail=diamond, arrowhead=none, label="composición 0..*"];
+    Documental -> Investigador [dir=none, label="asociación 0..1"];
+    PodcastEducativo -> Investigador [dir=none, label="asociación 0..1"];
+    ClaseVirtual -> Investigador [dir=none, label="asociación 0..1"];
+}

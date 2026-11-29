@@ -1,0 +1,82 @@
+digraph MVCU4 {
+    graph [
+        rankdir=LR,
+        splines=polyline,
+        nodesep=0.55,
+        ranksep=0.8,
+        pad=0.35,
+        bgcolor="white",
+        fontname="Arial",
+        fontsize=18,
+        label="DIAGRAMA DE CLASES — ARQUITECTURA MVC Y PERSISTENCIA",
+        labelloc="t"
+    ];
+    node [
+        shape=record,
+        style="rounded,filled",
+        color="#334155",
+        penwidth=1.2,
+        fontname="Arial",
+        fontsize=11,
+        margin="0.13,0.09"
+    ];
+    edge [
+        color="#475569",
+        penwidth=1.2,
+        fontname="Arial",
+        fontsize=10,
+        arrowsize=0.85
+    ];
+
+    Aplicacion [
+        fillcolor="#DCFCE7",
+        label="{Aplicacion|main(args): void\l}"
+    ];
+
+    ContenidoController [
+        fillcolor="#DCFCE7",
+        label="{ContenidoController|vista: VistaContenido\lrepositorio: ContenidoRepository\lcontenidos: Lista de ContenidoAudiovisual\l|iniciar()\lregistrarPelicula()\lregistrarSerie()\lregistrarDocumental()\lregistrarPodcast()\lregistrarClaseVirtual()\lmostrarContenidos()\lguardarContenidos()\lcargarContenidos()\l}"
+    ];
+
+    VistaContenido [
+        fillcolor="#EDE9FE",
+        label="{«interface» VistaContenido|mostrarMenuPrincipal()\lleerOpcion()\lleerTexto()\lleerEntero()\lmostrarMensaje()\lmostrarError()\l}"
+    ];
+
+    ConsolaVista [
+        fillcolor="#F3E8FF",
+        label="{ConsolaVista|entrada: Scanner\l|implementa VistaContenido\l}"
+    ];
+
+    ContenidoRepository [
+        fillcolor="#FCE7F3",
+        label="{«interface» ContenidoRepository|guardar(contenidos)\lcargar(): Lista de ContenidoAudiovisual\l}"
+    ];
+
+    CsvContenidoRepository [
+        fillcolor="#FCE7F3",
+        label="{CsvContenidoRepository|gestorCSV: GestorArchivosCSV\larchivo: Path\l|guardar(contenidos)\lcargar(): Lista de ContenidoAudiovisual\l}"
+    ];
+
+    GestorArchivosCSV [
+        fillcolor="#FEF3C7",
+        label="{GestorArchivosCSV|leer(archivo)\lescribir(archivo, registros)\lescapar(valor)\l}"
+    ];
+
+    ContenidoAudiovisual [
+        fillcolor="#DBEAFE",
+        label="{«abstract» ContenidoAudiovisual|titulo, duración, género, id\l|mostrarDetalles() «abstract»\l}"
+    ];
+
+    Aplicacion -> ContenidoController [label="inicia"];
+    Aplicacion -> ConsolaVista [label="construye"];
+    Aplicacion -> CsvContenidoRepository [label="inyecta"];
+
+    ContenidoController -> VistaContenido [label="depende de"];
+    ContenidoController -> ContenidoRepository [label="depende de"];
+    ContenidoController -> ContenidoAudiovisual [label="administra 0..*"];
+
+    ConsolaVista -> VistaContenido [style=dashed, arrowhead=empty, label="implementa"];
+    CsvContenidoRepository -> ContenidoRepository [style=dashed, arrowhead=empty, label="implementa"];
+    CsvContenidoRepository -> GestorArchivosCSV [label="utiliza"];
+}
